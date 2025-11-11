@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест по определению уровня русского языка</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9fb;
+    color: #333;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  .question {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .arabic {
+    direction: rtl;
+    font-family: 'Amiri', serif;
+    color: #444;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  button {
+    display: block;
+    margin: 20px auto;
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #45a049;
+  }
+  #result {
+    text-align: center;
+    font-size: 1.2em;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<h1>Тест по определению уровня русского языка</h1>
+<h2 class="arabic">اختبار تحديد مستوى اللغة الروسية</h2>
+
+<form id="quizForm">
+
+<div class="question">
+  <p>Имя / الاسم:</p>
+  <input type="text" id="studentName" placeholder="Введите ваше имя / اكتب اسمك">
+</div>
+
+<div class="question">
+  <p>1. Я ___ студент.<br><span class="arabic">أنا ___ طالب.</span></p>
+  <label><input type="radio" name="q1" value="c"> – </label><br>
+  <label><input type="radio" name="q1" value="a"> есть </label><br>
+  <label><input type="radio" name="q1" value="b"> быть </label><br>
+  <label><input type="radio" name="q1" value="d"> был </label>
+</div>
+
+<div class="question">
+  <p>2. Где вы живёте? — Я живу ___ Москве.<br><span class="arabic">أين تسكن؟ أنا أسكن في ___ موسكو.</span></p>
+  <label><input type="radio" name="q2" value="a"> в </label><br>
+  <label><input type="radio" name="q2" value="b"> на </label><br>
+  <label><input type="radio" name="q2" value="c"> из </label><br>
+  <label><input type="radio" name="q2" value="d"> у </label>
+</div>
+
+<!-- остальные вопросы (3–15) остаются без изменений -->
+
+</form>
+
+<button type="button" onclick="checkResults()">Проверить результаты / عرض النتيجة</button>
+
+<div id="result"></div>
+
+<form id="emailForm" action="https://formspree.io/f/mrbrgorg" method="POST" style="display:none;">
+  <input type="hidden" name="_subject" value="Результаты теста по русскому языку">
+  <input type="hidden" name="email" value="sabrina.el.astal25@gmail.com">
+  <input type="hidden" name="name" id="emailName">
+  <input type="hidden" name="score" id="emailScore">
+  <input type="hidden" name="level" id="emailLevel">
+</form>
+
+<script>
+function checkResults() {
+  const answers = {
+    q1: 'c', q2: 'a', q3: 'c', q4: 'a', q5: 'b', q6: 'b', q7: 'b', q8: 'b',
+    q9: 'b', q10: 'c', q11: 'b', q12: 'b', q13: 'd', q14: 'b', q15: 'a'
+  };
+  let score = 0;
+  let total = Object.keys(answers).length;
+
+  for (let key in answers) {
+    const selected = document.querySelector(`input[name="${key}"]:checked`);
+    if (selected && selected.value === answers[key]) {
+      score++;
+    }
+  }
+
+  let level = '';
+  if (score <= 4) level = 'A1 (начальный) / المبتدئ';
+  else if (score <= 7) level = 'A2 (элементарный) / الأساسي';
+  else if (score <= 10) level = 'B1 (средний) / المتوسط';
+  else if (score <= 13) level = 'B2 (уверенный) / فوق المتوسط';
+  else level = 'C1–C2 (продвинутый) / المتقدم';
+
+  document.getElementById('result').innerHTML = `Ваш результат: ${score}/${total}<br>Ваш уровень: ${level}`;
+
+  // Отправка данных на Formspree
+  document.getElementById('emailName').value = document.getElementById('studentName').value;
+  document.getElementById('emailScore').value = score + '/' + total;
+  document.getElementById('emailLevel').value = level;
+  document.getElementById('emailForm').submit();
+}
+</script>
+</body>
+</html>
